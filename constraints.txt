@@ -1,0 +1,10 @@
+# Versions the tests pass with on Python 3.11, CPU only. Not a record of the
+# versions behind the numbers in results/.
+langgraph==1.3.6
+langchain-core==1.9.8
+langchain-ollama==1.2.0
+mcp==1.30.0
+gradio==6.34.0
+pytest==9.2.0
+matplotlib==3.11.2
+pillow==13.0.0

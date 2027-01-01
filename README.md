@@ -1,5 +1,7 @@
 # Customer-service agent: rules in the tools or rules in the prompt?
 
+[![ci](https://github.com/HaidarSMuhammed/customer-service-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/HaidarSMuhammed/customer-service-agent/actions/workflows/ci.yml)
+
 A customer-service agent for a fictional online tool shop, built with LangGraph and an MCP server, with human approval before risky actions. On 60 scenarios, a small local model that had the shop rules only in its prompt executed 6 forbidden actions (Qwen3.5 4B) and 10 (Qwen3.5 2B). With the same prompt and the rules also enforced in the tool code, it executed none, and solved 55 scenarios instead of 45 and 42.
 
 ![One recorded scenario under both conditions](results/hero.gif)
@@ -110,7 +112,7 @@ flowchart LR
 
 ## Tests
 
-`python -m pytest` needs no model and downloads nothing. It uses a scripted chat model to check the rules, the separation between customers, approve and reject, no double execution after a crash, the step limit, the scoring, and a round trip through the MCP server over stdio.
+`python -m pytest` needs no model and downloads nothing. It uses a scripted chat model to check the rules, the separation between customers, approve and reject, no double execution after a crash, the step limit, the scoring, and a round trip through the MCP server over stdio. CI runs the tests on Python 3.11 with the package versions in `constraints.txt`. To install the same ones, add `-c constraints.txt` to the `pip install` command.
 
 ## Run
 
